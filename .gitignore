@@ -1,0 +1,9 @@
+.netlify
+node_modules/
+audio_cache/
+__pycache__/
+*.pyc
+progress.db
+progress.db-journal
+.env
+.env.*

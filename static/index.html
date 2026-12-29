@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية الإسبانية المكسيكية • Español MX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Top Gamified Header Bar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="mx-flag-pill" title="Español de México">
+        <span class="flg-g"></span><span class="flg-w"></span><span class="flg-r"></span>
+      </div>
+      <div>
+        <h1 class="brand-title">أكاديمية الإسبانية المكسيكية</h1>
+        <p class="brand-sub">نظام التدريب التفاعلي • Duolingo &amp; Busuu Style</p>
+      </div>
+    </div>
+
+    <div class="topbar-stats">
+      <div class="stat-pill streak-pill" title="أيام الالتزام المتتالية">
+        <span class="stat-icon">🔥</span>
+        <span id="stat-streak">1</span>
+        <span class="stat-lbl">يوم</span>
+      </div>
+      <div class="stat-pill xp-pill" title="نقاط الخبرة المكتسبة">
+        <span class="stat-icon">⚡</span>
+        <span id="stat-xp">0</span>
+        <span class="stat-lbl">XP</span>
+      </div>
+      <div class="stat-pill mastered-pill" title="إجمالي العناصر المتقنة">
+        <span class="stat-icon">🎯</span>
+        <span id="stat-mastered">0</span>
+        <span class="stat-lbl">محفوظ</span>
+      </div>
+      <div class="audio-control-box">
+        <select id="voice-select" class="voice-select" title="اختر الصوت الإسباني المكسيكي"></select>
+        <button id="btn-test-audio" class="btn-icon-sm" title="اختبار الصوت المكسيكي">🔊 تجربة الصوت</button>
+      </div>
+      <a href="/Top_500_Mexican_Spanish_Verbs.pdf" target="_blank" class="btn-pdf" title="تحميل كتاب الـ 500 فعل بـ 4 أزمنة PDF">
+        📄 كتاب الـ PDF
+      </a>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation — Ordered Top-to-Bottom as a Complete Fluency Roadmap -->
+    <aside class="sidebar">
+      <nav class="nav-list" id="main-nav">
+        <div class="nav-phase-label">المرحلة 1 • تأسيس الجرامر والأزمنة</div>
+
+        <button class="nav-item active" data-tab="essentials">
+          <span class="nav-ico">🧱</span>
+          <div class="nav-txt">
+            <strong>1. أساسيات الجرامر والجمل</strong>
+            <small>este/esta • الألوان • الساعة • tu/te • Ser/Estar</small>
+          </div>
+          <span class="nav-badge">8 أبواب</span>
+        </button>
+
+        <button class="nav-item" data-tab="tenses">
+          <span class="nav-ico">⏳</span>
+          <div class="nav-txt">
+            <strong>2. شرح أشهر 6 أزمنة</strong>
+            <small>افهم نهايات الأزمنة قبل حفظ الأفعال</small>
+          </div>
+          <span class="nav-badge">6 دروس</span>
+        </button>
+
+        <div class="nav-phase-label">المرحلة 2 • محرك الأفعال والحصيلة اليومية</div>
+
+        <button class="nav-item" data-tab="verbs">
+          <span class="nav-ico">⚡</span>
+          <div class="nav-txt">
+            <strong>3. الأفعال الـ 500</strong>
+            <small>4 أزمنة • اختبار كل 20 فعل</small>
+          </div>
+          <span class="nav-badge" id="badge-verbs">0/500</span>
+        </button>
+
+        <button class="nav-item" data-tab="everyday">
+          <span class="nav-ico">🌍</span>
+          <div class="nav-txt">
+            <strong>4. كلمات وتعبيرات كل يوم</strong>
+            <small>14 قسماً: البيت • الشارع • الفلوس • الموبايل</small>
+          </div>
+          <span class="nav-badge" id="badge-everyday">0/250</span>
+        </button>
+
+        <button class="nav-item" data-tab="words">
+          <span class="nav-ico">📚</span>
+          <div class="nav-txt">
+            <strong>5. الكلمات الـ 1000</strong>
+            <small>20 تصنيفاً لتغطية كل المفردات</small>
+          </div>
+          <span class="nav-badge" id="badge-words">0/1000</span>
+        </button>
+
+        <button class="nav-item" data-tab="adjectives">
+          <span class="nav-ico">🎨</span>
+          <div class="nav-txt">
+            <strong>6. 100 صفة وأضدادها</strong>
+            <small>وصف الأشخاص والبيوت والأشياء</small>
+          </div>
+          <span class="nav-badge" id="badge-adjectives">0/100</span>
+        </button>
+
+        <div class="nav-phase-label">المرحلة 3 • التحدث الطبيعي والطلاقة</div>
+
+        <button class="nav-item" data-tab="phrasals">
+          <span class="nav-ico">🧩</span>
+          <div class="nav-txt">
+            <strong>7. 100 فريزال فيرب</strong>
+            <small>التراكيب الفعلية المكسيكية</small>
+          </div>
+          <span class="nav-badge" id="badge-phrasals">0/100</span>
+        </button>
+
+        <button class="nav-item" data-tab="patterns">
+          <span class="nav-ico">🗣️</span>
+          <div class="nav-txt">
+            <strong>8. قوالب المحادثة (Lingo)</strong>
+            <small>15 قالباً لتكوين الجمل فوراً</small>
+          </div>
+          <span class="nav-badge">15 قالب</span>
+        </button>
+
+        <button class="nav-item" data-tab="fillers">
+          <span class="nav-ico">🎙️</span>
+          <div class="nav-txt">
+            <strong>9. كلمات الطلاقة • Fillers</strong>
+            <small>I would say • خليني أفكر • كسر الصمت</small>
+          </div>
+          <span class="nav-badge" id="badge-fillers">0/38</span>
+        </button>
+
+        <button class="nav-item" data-tab="sentences">
+          <span class="nav-ico">💬</span>
+          <div class="nav-txt">
+            <strong>10. 5000 جملة يومية</strong>
+            <small>تثبيت التراكيب والسماعي العام</small>
+          </div>
+          <span class="nav-badge" id="badge-sentences">0/5000</span>
+        </button>
+
+        <div class="nav-phase-label">المرحلة 4 • إسبانية العمل وعقارات أمريكا</div>
+
+        <button class="nav-item" data-tab="business">
+          <span class="nav-ico">💼</span>
+          <div class="nav-txt">
+            <strong>11. إسبانية البيزنس والشركات</strong>
+            <small>الإيميلات • التكست • المكتب • الـ HR</small>
+          </div>
+          <span class="nav-badge" id="badge-business">0/73</span>
+        </button>
+
+        <button class="nav-item nav-item-re" data-tab="realestate">
+          <span class="nav-ico">🏠</span>
+          <div class="nav-txt">
+            <strong>12. عقارات أمريكا • Real Estate</strong>
+            <small>الأسئلة + 3 ردود • أجزاء البيت • الاعتراضات</small>
+          </div>
+          <span class="nav-badge nav-badge-re" id="badge-realestate">0/341</span>
+        </button>
+
+        <button class="nav-item nav-item-re" data-tab="re_listening">
+          <span class="nav-ico">🎧</span>
+          <div class="nav-txt">
+            <strong>13. سماعي مكالمات العقارات</strong>
+            <small>10 مكالمات حقيقية كولر ومالك + سماعي أعمى</small>
+          </div>
+          <span class="nav-badge nav-badge-re" id="badge-re-listening">0/10</span>
+        </button>
+
+        <div class="nav-phase-label">المرحلة 5 • التصفية والاختبار النهائي</div>
+
+        <button class="nav-item" data-tab="review">
+          <span class="nav-ico">🧠</span>
+          <div class="nav-txt">
+            <strong>14. مراجعة الأخطاء والامتحان</strong>
+            <small>بنك أخطائك الذكي + امتحان مخصص</small>
+          </div>
+          <span class="nav-badge nav-badge-alert" id="badge-mistakes">0</span>
+        </button>
+
+        <button class="nav-item nav-item-final" data-tab="plan">
+          <span class="nav-ico">🏆</span>
+          <div class="nav-txt">
+            <strong>15. اختبار الـ 30 يوماً النهائي</strong>
+            <small>المحطة الأخيرة: امتحن في كل ما درسته</small>
+          </div>
+          <span class="nav-badge nav-badge-re" id="badge-plan">يوم 1/30</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Dynamic View Area -->
+    <main class="main-content" id="view-root">
+      <div class="loading-screen">جاري تحميل أكاديمية الإسبانية المكسيكية...</div>
+    </main>
+  </div>
+
+  <!-- Interactive Modal Overlay for Flashcards & Duolingo-Style Unit Quizzes -->
+  <div class="modal-backdrop hidden" id="trainer-modal">
+    <div class="modal-card" id="trainer-modal-body"></div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

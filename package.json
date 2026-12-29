@@ -1,0 +1,16 @@
+{
+  "name": "mexican-spanish-academy",
+  "version": "1.0.0",
+  "description": "Mexican & U.S. Real Estate Spanish Fluency Academy with Neural Announcer Voices",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"const fs=require('fs'); ['static/index.html','static/app.js','static/styles.css','static/data/bootstrap_static.json','static/data/sentences_5000.json'].forEach(f=>{if(!fs.existsSync(f))throw new Error('Missing '+f)}); console.log('Static curriculum bundles verified.');\""
+  },
+  "dependencies": {
+    "@netlify/functions": "^7.1.1",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2"
+  }
+}
