@@ -50,7 +50,7 @@ const APP = {
   // Everyday Human Life (7-Day Fast-Track + 12 Categories) state
   evMode: "cat", // 'day' | 'cat'
   evDay: 1,
-  evCat: 0, // 0 = all categories, 1..12 = specific category
+  evCat: 0, // 0 = all categories, 1..14 = specific category
   evSearch: "",
 
   // Business & Corporate Spanish Hub state
@@ -3318,7 +3318,7 @@ function stopReScriptPlayback() {
 function renderRealEstateView(root) {
   const re = APP.data.realestate;
   if (!re) {
-    root.innerHTML = `<div class="toolbar-card">لم يتم تحميل بيانات العقارات بعد. أعد تشغيل السيرفر المحلي.</div>`;
+    root.innerHTML = `<div class="toolbar-card">لم يتم تحميل بيانات العقارات بعد. يرجى تحديث الصفحة.</div>`;
     return;
   }
 

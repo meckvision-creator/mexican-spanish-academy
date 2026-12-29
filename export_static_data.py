@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 Exports all Mexican Spanish Academy curriculum datasets into static JSON bundles
-inside static/data/ so the full platform runs natively on Netlify CDN without requiring Python at runtime.
+inside static/data/ so the full platform runs natively on Cloudflare Workers Static Assets
+(and Netlify CDN) without requiring Python at runtime.
 """
 
 import json

@@ -344,7 +344,7 @@ export function prepareSpanishTtsText(raw) {
       .join(" ");
   }
 
-  text = text.replace(/\s+/g, " ").replace(/^[,;\s]+|[,;\s]+$/g, "");
+  text = text.replace(/\s+/g, " ").replace(/\s+([?.!,;:])/g, "$1").replace(/^[,;\s]+|[,;\s]+$/g, "");
   if (!text) return "";
 
   if (/^[a-záéíóúüñ]/i.test(text)) {
@@ -587,6 +587,10 @@ export default {
         return Response.json({ error: "Method not allowed" }, { status: 405 });
       }
       return handleTtsRequest(request, ctx);
+    }
+
+    if (url.pathname.startsWith("/api/")) {
+      return Response.json({ error: "Not found" }, { status: 404 });
     }
 
     if (env && env.ASSETS && typeof env.ASSETS.fetch === "function") {
