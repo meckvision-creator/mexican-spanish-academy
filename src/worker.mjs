@@ -429,39 +429,48 @@ async function synthesizeNeuralSpanishMp3(cleanText, voice, rateStr) {
       finish(new Error("Neural TTS synthesis timed out"));
     }, 14000);
 
+    let pendingBinary = Promise.resolve();
+
     ws.addEventListener("message", (event) => {
       const data = event.data;
       if (typeof data === "string") {
         if (data.includes("Path:turn.end")) {
-          const full = concatUint8Arrays(chunks);
-          if (full.byteLength === 0) {
-            finish(new Error("Empty audio received from TTS service"));
-          } else {
-            finish(null, full);
-          }
+          pendingBinary.then(() => {
+            const full = concatUint8Arrays(chunks);
+            if (full.byteLength === 0) {
+              finish(new Error("Empty audio received from TTS service"));
+            } else {
+              finish(null, full);
+            }
+          });
         }
         return;
       }
 
-      const bytes =
-        data instanceof ArrayBuffer
-          ? new Uint8Array(data)
-          : ArrayBuffer.isView(data)
-            ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength)
-            : null;
+      pendingBinary = pendingBinary.then(async () => {
+        let bytes = null;
+        const tag = Object.prototype.toString.call(data);
+        if (data instanceof ArrayBuffer || tag === "[object ArrayBuffer]") {
+          bytes = new Uint8Array(data);
+        } else if (ArrayBuffer.isView(data)) {
+          bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+        } else if (data && typeof data.arrayBuffer === "function") {
+          bytes = new Uint8Array(await data.arrayBuffer());
+        }
 
-      if (bytes && bytes.byteLength > 2) {
-        const headerLen = (bytes[0] << 8) | bytes[1];
-        if (2 + headerLen <= bytes.byteLength) {
-          const headerStr = textDecoder.decode(bytes.subarray(2, 2 + headerLen));
-          if (headerStr.includes("Path:audio")) {
-            const audioPart = bytes.subarray(2 + headerLen);
-            if (audioPart.byteLength > 0) {
-              chunks.push(audioPart.slice());
+        if (bytes && bytes.byteLength > 2) {
+          const headerLen = (bytes[0] << 8) | bytes[1];
+          if (2 + headerLen <= bytes.byteLength) {
+            const headerStr = textDecoder.decode(bytes.subarray(2, 2 + headerLen));
+            if (headerStr.includes("Path:audio")) {
+              const audioPart = bytes.subarray(2 + headerLen);
+              if (audioPart.byteLength > 0) {
+                chunks.push(audioPart.slice());
+              }
             }
           }
         }
-      }
+      });
     });
 
     ws.addEventListener("error", (err) => {
